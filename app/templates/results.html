@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Recommendations for "{{ title }}"</h1>
+
+        {% if not_found %}
+            <p>No anime found with that name.</p>
+            <a href="/">Try again</a>
+        {% else %}
+            <table>
+                <tr><th>Name</th><th>Genre</th><th>Rating</th></tr>
+                {% for anime in results %}
+                    <tr>
+                        <td>{{ anime[0] }}</td>
+                        <td>{{ anime[1] }}</td>
+                        <td>{{ anime[2] }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+            <a href="/">🔙 Back</a>
+        {% endif %}
+    </div>
+</body>
+</html>

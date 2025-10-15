@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎌 Anime Recommendation System</h1>
+        <form action="/recommend" method="POST">
+            <label for="anime_name">Enter Anime Name:</label>
+            <input list="anime_list" name="anime_name" id="anime_name" required>
+            <datalist id="anime_list">
+                {% for anime in anime_list %}
+                    <option value="{{ anime }}">
+                {% endfor %}
+            </datalist>
+            <button type="submit">Recommend</button>
+        </form>
+    </div>
+</body>
+</html>
